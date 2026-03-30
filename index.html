@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Junior → Senior: Interview Javoblari</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Sora:wght@300;400;600;800&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a28;
+    --border: #2a2a40;
+    --accent: #7c6bff;
+    --accent2: #ff6b9d;
+    --accent3: #6bffb8;
+    --text: #e8e8f0;
+    --muted: #8888aa;
+    --code-bg: #0d1117;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(124,107,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,107,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    text-align: center;
+    padding: 3rem 0 2rem;
+    position: relative;
+  }
+
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.2;
+    background: linear-gradient(135deg, #fff 30%, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.75rem;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 300;
+  }
+
+  /* Category tabs */
+  .tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin: 2rem 0 1.5rem;
+    padding: 0.5rem;
+    background: var(--surface);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+
+  .tab {
+    flex: 1;
+    min-width: 120px;
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Sora', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .tab:hover { color: var(--text); background: var(--border); }
+  .tab.active { background: var(--accent); color: white; }
+  .tab.dom.active { background: #ff6b9d; }
+  .tab.react.active { background: #61dafb; color: #0a0a0f; }
+  .tab.ts.active { background: #3178c6; }
+
+  /* Search */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.8rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-wrap input::placeholder { color: var(--muted); }
+
+  .search-icon {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  /* Section */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Cards */
+  .qa-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .qa-card:hover { border-color: rgba(124,107,255,0.4); }
+
+  .qa-question {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .q-num {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(124,107,255,0.15);
+    color: var(--accent);
+    font-size: 0.7rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  .dom-card .q-num { background: rgba(255,107,157,0.15); color: var(--accent2); }
+  .react-card .q-num { background: rgba(97,218,251,0.15); color: #61dafb; }
+  .ts-card .q-num { background: rgba(49,120,198,0.15); color: #3178c6; }
+
+  .q-text {
+    flex: 1;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .q-arrow {
+    color: var(--muted);
+    transition: transform 0.3s;
+    font-size: 1rem;
+    margin-top: 2px;
+  }
+
+  .qa-card.open .q-arrow { transform: rotate(180deg); }
+
+  .qa-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .qa-card.open .qa-answer { max-height: 2000px; }
+
+  .answer-inner {
+    padding: 0 1.25rem 1.25rem;
+    border-top: 1px solid var(--border);
+    margin-top: 0;
+    padding-top: 1.1rem;
+  }
+
+  .answer-inner p {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: #c8c8e0;
+    margin-bottom: 0.75rem;
+  }
+
+  .answer-inner p:last-child { margin-bottom: 0; }
+
+  .answer-inner ul {
+    list-style: none;
+    margin: 0.5rem 0 0.75rem;
+  }
+
+  .answer-inner ul li {
+    font-size: 0.85rem;
+    color: #c8c8e0;
+    padding: 0.2rem 0 0.2rem 1.2rem;
+    position: relative;
+  }
+
+  .answer-inner ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.7rem;
+    top: 0.3rem;
+  }
+
+  pre {
+    background: var(--code-bg);
+    border: 1px solid #2a2d3a;
+    border-radius: 10px;
+    padding: 1rem;
+    margin: 0.75rem 0;
+    overflow-x: auto;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: #e0e0f0;
+  }
+
+  .kw { color: #ff79c6; }
+  .fn { color: #61dafb; }
+  .str { color: #6bffb8; }
+  .cm { color: #6272a4; }
+  .num { color: #bd93f9; }
+  .klass { color: #f1fa8c; }
+
+  .tip {
+    background: rgba(107,255,184,0.08);
+    border-left: 3px solid var(--accent3);
+    border-radius: 0 8px 8px 0;
+    padding: 0.6rem 0.9rem;
+    margin: 0.5rem 0;
+    font-size: 0.82rem;
+    color: #a8f0d0;
+  }
+
+  .warn {
+    background: rgba(255,107,107,0.08);
+    border-left: 3px solid #ff6b6b;
+    border-radius: 0 8px 8px 0;
+    padding: 0.6rem 0.9rem;
+    margin: 0.5rem 0;
+    font-size: 0.82rem;
+    color: #ffaaaa;
+  }
+
+  .stats-bar {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .stat {
+    flex: 1;
+    min-width: 100px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .stat .num-big {
+    font-size: 2rem;
+    font-weight: 800;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .stat .label { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; }
+  .stat:nth-child(1) .num-big { color: var(--accent); }
+  .stat:nth-child(2) .num-big { color: var(--accent2); }
+  .stat:nth-child(3) .num-big { color: #61dafb; }
+  .stat:nth-child(4) .num-big { color: #3178c6; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge">💼 Frontend Interview Prep</div>
+    <h1>Junior → Senior<br>Savol & Javoblar</h1>
+    <p class="subtitle">JavaScript • DOM • React • TypeScript — senior bergan savollar, junior tushunadigan javoblar</p>
+  </header>
+
+  <div class="stats-bar">
+    <div class="stat"><div class="num-big">40</div><div class="label">JS Savollar</div></div>
+    <div class="stat"><div class="num-big">11</div><div class="label">DOM Savollar</div></div>
+    <div class="stat"><div class="num-big">20</div><div class="label">React Savollar</div></div>
+    <div class="stat"><div class="num-big">7</div><div class="label">TypeScript</div></div>
+  </div>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Savol qidiring... (masalan: closure, useState, Promise)">
+  </div>
+
+  <div class="tabs">
+    <button class="tab js active" onclick="showTab('js')">⚡ JavaScript</button>
+    <button class="tab dom" onclick="showTab('dom')">🌐 DOM</button>
+    <button class="tab react" onclick="showTab('react')">⚛️ React</button>
+    <button class="tab ts" onclick="showTab('ts')">🔷 TypeScript</button>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <div class="section active" id="js">
+
+    <div id="js-cards">
+
+    <!-- 1 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question">
+        <div class="q-num">01</div>
+        <div class="q-text">Data typelar necha xil bo'ladi?</div>
+        <div class="q-arrow">▾</div>
+      </div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>JavaScript'da 8 ta data type bor. 7 tasi <strong>Primitive</strong> (oddiy qiymat), 1 tasi <strong>Reference</strong> (havola).</p>
+        <p><strong>Primitive types:</strong></p>
+        <ul><li><code>string</code> — matn: <code>"salom"</code></li><li><code>number</code> — son: <code>42</code>, <code>3.14</code></li><li><code>boolean</code> — <code>true</code> / <code>false</code></li><li><code>undefined</code> — qiymat berilmagan</li><li><code>null</code> — qasddan bo'sh qiymat</li><li><code>bigint</code> — juda katta son: <code>9007199254740991n</code></li><li><code>symbol</code> — noyob identifikator</li></ul>
+        <p><strong>Reference type:</strong></p>
+        <ul><li><code>object</code> — (massiv, obyekt, funksiya ham shu guruhda)</li></ul>
+        <div class="tip">💡 Junior uchun eslatma: Primitive'lar stack'da saqlanadi, Object'lar heap'da. Bu "deep copy" kerakligini tushuntiradi.</div>
+      </div></div>
+    </div>
+
+    <!-- 2 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">02</div><div class="q-text">Memory Allocation qanday ishlaydi?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>JS engine xotira ajratishda 2 joy ishlatadi:</p>
+        <ul><li><strong>Stack</strong> — primitive qiymatlar, function call'lar. Tez, lekin kichik.</li><li><strong>Heap</strong> — object'lar, array'lar. Katta, lekin sekinroq.</li></ul>
+        <pre><code><span class="kw">let</span> a = <span class="num">5</span>;           <span class="cm">// Stack: a = 5</span>
+<span class="kw">let</span> b = a;           <span class="cm">// Stack: b = 5 (alohida nusxa)</span>
+b = <span class="num">10</span>;
+console.log(a); <span class="cm">// 5 — a o'zgarmadi</span>
+
+<span class="kw">let</span> obj1 = { x: <span class="num">1</span> }; <span class="cm">// Heap'da saqlandi</span>
+<span class="kw">let</span> obj2 = obj1;     <span class="cm">// Heap'ga pointer ko'chirildi</span>
+obj2.x = <span class="num">99</span>;
+console.log(obj1.x); <span class="cm">// 99 — bir xil joy!</span></code></pre>
+        <div class="tip">💡 Garbage Collector (GC) foydalanilmayotgan xotira joylarini avtomatik tozalaydi.</div>
+      </div></div>
+    </div>
+
+    <!-- 3 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">03</div><div class="q-text">Closure nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Closure — bu funksiya o'zi yaratilgan scope'dagi o'zgaruvchilarni "eslab qolishi". Tashqi funksiya tugagan bo'lsa ham, ichki funksiya o'sha o'zgaruvchilarga kirishi mumkin.</p>
+        <pre><code><span class="kw">function</span> <span class="fn">counter</span>() {
+  <span class="kw">let</span> count = <span class="num">0</span>; <span class="cm">// Bu o'zgaruvchi "yopiladi"</span>
+  <span class="kw">return function</span>() {
+    count++;
+    <span class="kw">return</span> count;
+  };
+}
+
+<span class="kw">const</span> inc = <span class="fn">counter</span>();
+console.log(<span class="fn">inc</span>()); <span class="cm">// 1</span>
+console.log(<span class="fn">inc</span>()); <span class="cm">// 2</span>
+console.log(<span class="fn">inc</span>()); <span class="cm">// 3</span></code></pre>
+        <div class="tip">💡 Closure amalda: React'dagi useState, event handler'lar, private o'zgaruvchilar yaratishda ishlatiladi.</div>
+      </div></div>
+    </div>
+
+    <!-- 4 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">04</div><div class="q-text">Garbage collection nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Garbage Collection (GC) — JS engine'ning hech qayerdan murojaat qilinmayotgan xotira joylarini avtomatik tozalash mexanizmi. Dasturchi qo'lda xotirani tozalashi shart emas.</p>
+        <p>JS asosan <strong>Mark-and-Sweep</strong> algoritmidan foydalanadi:</p>
+        <ul><li>Root'lardan boshlab barcha "erishib bo'ladigan" ob'ektlarni belgilaydi</li><li>Belgilanmagan (erishib bo'lmaydigan) ob'ektlarni o'chiradi</li></ul>
+        <pre><code><span class="kw">let</span> user = { name: <span class="str">"Ali"</span> }; <span class="cm">// xotira ajratildi</span>
+user = <span class="kw">null</span>; <span class="cm">// endi { name: "Ali" } ga havola yo'q</span>
+<span class="cm">// GC bu ob'ektni tozalaydi</span></code></pre>
+      </div></div>
+    </div>
+
+    <!-- 5 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">05</div><div class="q-text">Execution context nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Execution Context — JS kodi bajarilayotgan muhit. Har bir funksiya chaqirilganda yangi EC yaratiladi.</p>
+        <p>3 turi bor:</p>
+        <ul><li><strong>Global EC</strong> — dastur boshida yaratiladi</li><li><strong>Function EC</strong> — har bir funksiya chaqiruvida</li><li><strong>Eval EC</strong> — eval() bilan (ishlatilmaydi)</li></ul>
+        <p>Har bir EC ichida: <code>this</code>, <code>Variable Object</code>, va <code>Scope Chain</code> mavjud.</p>
+        <pre><code><span class="cm">// Global EC</span>
+<span class="kw">var</span> name = <span class="str">"Global"</span>;
+
+<span class="kw">function</span> <span class="fn">greet</span>() {
+  <span class="cm">// Function EC (o'z scope'i)</span>
+  <span class="kw">var</span> msg = <span class="str">"Salom"</span>;
+  console.log(msg + name); <span class="cm">// Scope chain orqali name'ga kiradi</span>
+}
+<span class="fn">greet</span>();</code></pre>
+      </div></div>
+    </div>
+
+    <!-- 6 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">06</div><div class="q-text">Call Stack nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Call Stack — JS'ning funksiya chaqiruvlarini kuzatuvchi <strong>LIFO</strong> (oxirgi kirgan, birinchi chiqadi) tuzilmasi.</p>
+        <pre><code><span class="kw">function</span> <span class="fn">a</span>() { <span class="fn">b</span>(); }
+<span class="kw">function</span> <span class="fn">b</span>() { <span class="fn">c</span>(); }
+<span class="kw">function</span> <span class="fn">c</span>() { console.log(<span class="str">"men!"</span>); }
+
+<span class="fn">a</span>();
+<span class="cm">// Stack: [Global] → [a] → [b] → [c]
+// c tugagach: [a] → [b], keyin [a], keyin []</span></code></pre>
+        <div class="warn">⚠️ Rekursiya to'xtatilmasa "Maximum call stack size exceeded" xatosi chiqadi!</div>
+      </div></div>
+    </div>
+
+    <!-- 7 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">07</div><div class="q-text">Scope nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Scope — o'zgaruvchiga qayerdan murojaat qilish mumkinligini belgilovchi doira.</p>
+        <ul><li><strong>Global scope</strong> — hamma joydan ko'rinadi</li><li><strong>Function scope</strong> — faqat o'sha funksiya ichida</li><li><strong>Block scope</strong> — <code>let</code>/<code>const</code> bilan, faqat <code>{}</code> ichida</li></ul>
+        <pre><code><span class="kw">var</span> x = <span class="str">"global"</span>; <span class="cm">// global scope</span>
+
+<span class="kw">function</span> <span class="fn">test</span>() {
+  <span class="kw">var</span> y = <span class="str">"function"</span>; <span class="cm">// faqat shu funksiyada</span>
+  <span class="kw">if</span> (<span class="kw">true</span>) {
+    <span class="kw">let</span> z = <span class="str">"block"</span>; <span class="cm">// faqat if ichida</span>
+  }
+  <span class="cm">// console.log(z); // ReferenceError!</span>
+}</code></pre>
+      </div></div>
+    </div>
+
+    <!-- 8 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">08</div><div class="q-text">Scope chaining nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Scope chaining — o'zgaruvchi topilmasa, JS yuqori scope'larga qarab "zanjir bo'ylab" qidirishi.</p>
+        <pre><code><span class="kw">const</span> a = <span class="str">"Global A"</span>;
+
+<span class="kw">function</span> <span class="fn">outer</span>() {
+  <span class="kw">const</span> b = <span class="str">"Outer B"</span>;
+  <span class="kw">function</span> <span class="fn">inner</span>() {
+    <span class="kw">const</span> c = <span class="str">"Inner C"</span>;
+    console.log(a); <span class="cm">// Global'dan topdi ✓</span>
+    console.log(b); <span class="cm">// Outer'dan topdi ✓</span>
+    console.log(c); <span class="cm">// O'zidan topdi ✓</span>
+  }
+  <span class="fn">inner</span>();
+}
+<span class="fn">outer</span>();</code></pre>
+        <div class="tip">💡 Qidirish tartibi: o'zi → outer → global → topilmasa ReferenceError</div>
+      </div></div>
+    </div>
+
+    <!-- 9 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">09</div><div class="q-text">Lexical environment nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Lexical Environment — kodni yozilgan joyida mavjud bo'lgan o'zgaruvchilar va tashqi scope'ga havola. Closure'ning asosi shu.</p>
+        <p>"Lexical" degani — scope kodni <strong>yozilgan joyi</strong>da aniqlanadi, chaqirilgan joyida emas.</p>
+        <pre><code><span class="kw">const</span> x = <span class="num">10</span>;
+
+<span class="kw">function</span> <span class="fn">foo</span>() {
+  console.log(x); <span class="cm">// 10 — yozilgan joyda x = 10</span>
+}
+
+<span class="kw">function</span> <span class="fn">bar</span>() {
+  <span class="kw">const</span> x = <span class="num">99</span>;
+  <span class="fn">foo</span>(); <span class="cm">// foo chaqirilgan joy emas, YOZILGAN joy muhim</span>
+}
+<span class="fn">bar</span>(); <span class="cm">// 10 chiqadi, 99 emas!</span></code></pre>
+      </div></div>
+    </div>
+
+    <!-- 10 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">10</div><div class="q-text">Callback nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Callback — boshqa funksiyaga argument sifatida beriluvchi va keyinchalik chaqiriladigan funksiya.</p>
+        <pre><code><span class="cm">// setTimeout — callback misoli</span>
+<span class="fn">setTimeout</span>(<span class="kw">function</span>() {
+  console.log(<span class="str">"1 soniyadan keyin!"</span>);
+}, <span class="num">1000</span>);
+
+<span class="cm">// Array metodlari ham callback qabul qiladi</span>
+[<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>].forEach(<span class="kw">function</span>(item) {
+  console.log(item);
+});</code></pre>
+        <div class="warn">⚠️ Ko'p nested callback → "Callback hell". Buning yechi: Promise yoki async/await.</div>
+      </div></div>
+    </div>
+
+    <!-- 11 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">11</div><div class="q-text">Shallow copy va Deep copy</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p><strong>Shallow copy</strong> — birinchi qatlamni nusxalaydi. Ichki ob'ektlar hali ham asl bilan bog'liq.</p>
+        <p><strong>Deep copy</strong> — barcha qatlamlarni to'liq nusxalaydi. To'liq mustaqil.</p>
+        <pre><code><span class="kw">const</span> original = { a: <span class="num">1</span>, b: { c: <span class="num">2</span> } };
+
+<span class="cm">// Shallow copy (spread)</span>
+<span class="kw">const</span> shallow = { ...original };
+shallow.b.c = <span class="num">99</span>;
+console.log(original.b.c); <span class="cm">// 99 — o'zgardi!</span>
+
+<span class="cm">// Deep copy</span>
+<span class="kw">const</span> deep = JSON.parse(JSON.stringify(original));
+deep.b.c = <span class="num">999</span>;
+console.log(original.b.c); <span class="cm">// 99 — o'zgarmadi ✓</span>
+
+<span class="cm">// Zamonaviy usul:</span>
+<span class="kw">const</span> deep2 = structuredClone(original);</code></pre>
+      </div></div>
+    </div>
+
+    <!-- 12 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">12</div><div class="q-text">var vs let farqi</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <ul><li><code>var</code> — function scope, hoisting bor, qayta e'lon qilinadi</li><li><code>let</code> — block scope, hoisting bor (TDZ), qayta e'lon qilinmaydi</li><li><code>const</code> — block scope, qayta tayinlanmaydi</li></ul>
+        <pre><code><span class="cm">// var — blok scope ko'rmaydi</span>
+<span class="kw">if</span> (<span class="kw">true</span>) { <span class="kw">var</span> x = <span class="num">10</span>; }
+console.log(x); <span class="cm">// 10 ✓</span>
+
+<span class="cm">// let — blok scope</span>
+<span class="kw">if</span> (<span class="kw">true</span>) { <span class="kw">let</span> y = <span class="num">20</span>; }
+<span class="cm">// console.log(y); // ReferenceError!</span>
+
+<span class="cm">// var hoisting</span>
+console.log(a); <span class="cm">// undefined (hoisted)</span>
+<span class="kw">var</span> a = <span class="num">5</span>;
+
+<span class="cm">// let TDZ</span>
+<span class="cm">// console.log(b); // ReferenceError (TDZ)</span>
+<span class="kw">let</span> b = <span class="num">5</span>;</code></pre>
+        <div class="tip">💡 Bugungi kunda <code>var</code> ishlatmang. <code>const</code> default, zarur bo'lsa <code>let</code>.</div>
+      </div></div>
+    </div>
+
+    <!-- 13 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">13</div><div class="q-text">Arrow vs Expression function farqi</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <ul><li>Arrow function'da <code>this</code> tashqi scope'dan oladi (lexical this)</li><li>Regular function'da <code>this</code> qanday chaqirilganiga bog'liq</li><li>Arrow function <code>arguments</code> ob'ektiga ega emas</li><li>Arrow function <code>new</code> bilan chaqirib bo'lmaydi</li></ul>
+        <pre><code><span class="cm">// Regular function</span>
+<span class="kw">const</span> obj = {
+  name: <span class="str">"Ali"</span>,
+  greet: <span class="kw">function</span>() {
+    console.log(this.name); <span class="cm">// "Ali" ✓</span>
+  }
+};
+
+<span class="cm">// Arrow function — this ni tashqidan oladi</span>
+<span class="kw">const</span> obj2 = {
+  name: <span class="str">"Vali"</span>,
+  greet: () => {
+    console.log(this.name); <span class="cm">// undefined ✗</span>
+  }
+};</code></pre>
+      </div></div>
+    </div>
+
+    <!-- 14 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">14</div><div class="q-text">Hoisting nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Hoisting — JS engine kodni bajarishdan oldin o'zgaruvchi va funksiya deklaratsiyalarini scope'ning tepasiga "ko'tarishi".</p>
+        <pre><code><span class="cm">// Funksiya hoisting — to'liq ko'tariladi</span>
+<span class="fn">greet</span>(); <span class="cm">// "Salom!" — ishlaydi!</span>
+<span class="kw">function</span> <span class="fn">greet</span>() { console.log(<span class="str">"Salom!"</span>); }
+
+<span class="cm">// var — undefined bilan ko'tariladi</span>
+console.log(x); <span class="cm">// undefined</span>
+<span class="kw">var</span> x = <span class="num">5</span>;
+
+<span class="cm">// let/const — TDZ (Temporal Dead Zone)</span>
+<span class="cm">// console.log(y); // ReferenceError!</span>
+<span class="kw">let</span> y = <span class="num">5</span>;</code></pre>
+      </div></div>
+    </div>
+
+    <!-- 15 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">15</div><div class="q-text">Mutable va Immutable nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p><strong>Mutable</strong> — o'zgartirib bo'ladigan. Object va Array'lar mutable.</p>
+        <p><strong>Immutable</strong> — o'zgartirib bo'lmaydigan. Primitive'lar immutable.</p>
+        <pre><code><span class="cm">// Primitive — immutable</span>
+<span class="kw">let</span> str = <span class="str">"hello"</span>;
+str[0] = <span class="str">"H"</span>; <span class="cm">// ishlamaydi</span>
+console.log(str); <span class="cm">// "hello"</span>
+
+<span class="cm">// Object — mutable</span>
+<span class="kw">const</span> obj = { x: <span class="num">1</span> };
+obj.x = <span class="num">99</span>; <span class="cm">// ishlaydi!</span>
+
+<span class="cm">// Object.freeze() bilan immutable qilish</span>
+<span class="kw">const</span> frozen = Object.freeze({ a: <span class="num">1</span> });
+frozen.a = <span class="num">999</span>; <span class="cm">// silent fail</span>
+console.log(frozen.a); <span class="cm">// 1</span></code></pre>
+      </div></div>
+    </div>
+
+    <!-- 16 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">16</div><div class="q-text">Pure function nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Pure function — 2 ta shartni bajaradigan funksiya:</p>
+        <ul><li>Bir xil input → har doim bir xil output</li><li>Side effect yo'q (tashqi o'zgaruvchini o'zgartirmaydi)</li></ul>
+        <pre><code><span class="cm">// Pure ✓</span>
+<span class="kw">function</span> <span class="fn">add</span>(a, b) { <span class="kw">return</span> a + b; }
+
+<span class="cm">// Impure ✗ — tashqi state o'zgaradi</span>
+<span class="kw">let</span> count = <span class="num">0</span>;
+<span class="kw">function</span> <span class="fn">increment</span>() { count++; }
+
+<span class="cm">// Impure ✗ — random yoki Date ishlatsa</span>
+<span class="kw">function</span> <span class="fn">getRandom</span>() { <span class="kw">return</span> Math.random(); }</code></pre>
+        <div class="tip">💡 Pure function'lar test qilish oson, debug qilish oson, React'da render optimallashtirish uchun muhim.</div>
+      </div></div>
+    </div>
+
+    <!-- 17 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">17</div><div class="q-text">this nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p><code>this</code> — funksiya qanday chaqirilganiga qarab o'zgaruvchi kontekst.</p>
+        <ul><li><strong>Global</strong>: <code>window</code> (browser) yoki <code>global</code> (Node)</li><li><strong>Object method</strong>: o'sha ob'ekt</li><li><strong>Constructor (new)</strong>: yangi yaratilgan ob'ekt</li><li><strong>Arrow function</strong>: tashqi scope'ning <code>this</code>'i</li><li><strong>call/bind/apply</strong>: belgilangan ob'ekt</li></ul>
+        <pre><code><span class="kw">const</span> person = {
+  name: <span class="str">"Ali"</span>,
+  say() { console.log(this.name); } <span class="cm">// "Ali"</span>
+};
+person.<span class="fn">say</span>();
+
+<span class="kw">const</span> fn = person.say;
+<span class="fn">fn</span>(); <span class="cm">// undefined — context yo'qoldi!</span>
+
+<span class="kw">const</span> bound = person.say.bind(person);
+<span class="fn">bound</span>(); <span class="cm">// "Ali" — bind bilan qaytardi</span></code></pre>
+      </div></div>
+    </div>
+
+    <!-- 18 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">18</div><div class="q-text">IIFe nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>IIFE — Immediately Invoked Function Expression. Yaratilishi bilan darhol chaqiriladigan funksiya.</p>
+        <pre><code>(<span class="kw">function</span>() {
+  <span class="kw">let</span> secret = <span class="str">"men tashqaridan ko'rinmayman"</span>;
+  console.log(<span class="str">"IIFE ishladi!"</span>);
+})();
+
+<span class="cm">// Arrow IIFE</span>
+(<span class="kw">() => </span>{
+  console.log(<span class="str">"Arrow IIFE"</span>);
+})();</code></pre>
+        <div class="tip">💡 IIFE asosan scope izolyatsiyasi uchun ishlatilardi. Hozir ES Modules bor, shuning uchun kamroq ishlatiladi.</div>
+      </div></div>
+    </div>
+
+    <!-- 19 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">19</div><div class="q-text">Argument va Parameter farqi</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p><strong>Parameter</strong> — funksiya ta'rifida yoziladigan o'zgaruvchi (placeholder).</p>
+        <p><strong>Argument</strong> — funksiya chaqirilganda beriladigan haqiqiy qiymat.</p>
+        <pre><code><span class="kw">function</span> <span class="fn">greet</span>(name, age) { <span class="cm">// name, age — PARAMETER</span>
+  console.log(name, age);
+}
+
+<span class="fn">greet</span>(<span class="str">"Ali"</span>, <span class="num">25</span>); <span class="cm">// "Ali", 25 — ARGUMENT</span></code></pre>
+      </div></div>
+    </div>
+
+    <!-- 20 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">20</div><div class="q-text">Rest operator nima (...)</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Rest operator — qolgan barcha argumentlarni array sifatida yig'ib oladi. <strong>Funksiya parametrida</strong> ishlatiladi.</p>
+        <pre><code><span class="kw">function</span> <span class="fn">sum</span>(...numbers) {
+  <span class="kw">return</span> numbers.reduce((a, b) => a + b, <span class="num">0</span>);
+}
+
+console.log(<span class="fn">sum</span>(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>)); <span class="cm">// 10</span>
+
+<span class="cm">// Destructuring bilan</span>
+<span class="kw">const</span> [first, ...rest] = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>];
+console.log(first); <span class="cm">// 1</span>
+console.log(rest);  <span class="cm">// [2, 3, 4]</span></code></pre>
+      </div></div>
+    </div>
+
+    <!-- 21 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">21</div><div class="q-text">Spread operator nima (...)</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Spread operator — array yoki ob'ektni "yoyib" yuboradi. <strong>Chaqiruvda</strong> ishlatiladi.</p>
+        <pre><code><span class="cm">// Array spread</span>
+<span class="kw">const</span> a = [<span class="num">1</span>, <span class="num">2</span>];
+<span class="kw">const</span> b = [<span class="num">3</span>, <span class="num">4</span>];
+<span class="kw">const</span> c = [...a, ...b]; <span class="cm">// [1, 2, 3, 4]</span>
+
+<span class="cm">// Object spread</span>
+<span class="kw">const</span> user = { name: <span class="str">"Ali"</span> };
+<span class="kw">const</span> updated = { ...user, age: <span class="num">25</span> };
+
+<span class="cm">// Function argument</span>
+<span class="kw">const</span> nums = [<span class="num">3</span>, <span class="num">1</span>, <span class="num">4</span>];
+console.log(Math.max(...nums)); <span class="cm">// 4</span></code></pre>
+        <div class="tip">💡 Rest vs Spread: ikkalasi ham <code>...</code> lekin Rest — yig'adi, Spread — tarqatadi.</div>
+      </div></div>
+    </div>
+
+    <!-- 22 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">22</div><div class="q-text">Recursive function nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Recursive function — o'zini o'zi chaqiradigan funksiya. To'xtash sharti (base case) bo'lishi shart!</p>
+        <pre><code><span class="kw">function</span> <span class="fn">factorial</span>(n) {
+  <span class="kw">if</span> (n <= <span class="num">1</span>) <span class="kw">return</span> <span class="num">1</span>; <span class="cm">// Base case</span>
+  <span class="kw">return</span> n * <span class="fn">factorial</span>(n - <span class="num">1</span>); <span class="cm">// Rekursiya</span>
+}
+console.log(<span class="fn">factorial</span>(<span class="num">5</span>)); <span class="cm">// 120</span>
+<span class="cm">// 5 * 4 * 3 * 2 * 1 = 120</span></code></pre>
+      </div></div>
+    </div>
+
+    <!-- 23 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">23</div><div class="q-text">Type conversion nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p><strong>Implicit (Coercion)</strong> — JS avtomatik o'zgartiradi.</p>
+        <p><strong>Explicit</strong> — dasturchi o'zi o'zgartiradi.</p>
+        <pre><code><span class="cm">// Implicit</span>
+console.log(<span class="str">"5"</span> + <span class="num">3</span>);   <span class="cm">// "53" (string)</span>
+console.log(<span class="str">"5"</span> - <span class="num">3</span>);   <span class="cm">// 2 (number)</span>
+console.log(<span class="num">5</span> == <span class="str">"5"</span>);  <span class="cm">// true (coercion!)</span>
+
+<span class="cm">// Explicit</span>
+console.log(Number(<span class="str">"42"</span>));    <span class="cm">// 42</span>
+console.log(String(<span class="num">123</span>));     <span class="cm">// "123"</span>
+console.log(Boolean(<span class="num">0</span>));      <span class="cm">// false</span>
+console.log(parseInt(<span class="str">"3.7"</span>)); <span class="cm">// 3</span></code></pre>
+        <div class="warn">⚠️ Har doim <code>===</code> (strict) ishlatib, implicit coercion'dan saqlaning!</div>
+      </div></div>
+    </div>
+
+    <!-- 24 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">24</div><div class="q-text">this — call, bind, apply</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <ul><li><code>call(obj, arg1, arg2)</code> — darhol chaqiradi, argumentlar alohida</li><li><code>apply(obj, [arg1, arg2])</code> — darhol chaqiradi, argumentlar array'da</li><li><code>bind(obj)</code> — yangi funksiya qaytaradi, keyinchalik chaqiriladi</li></ul>
+        <pre><code><span class="kw">function</span> <span class="fn">greet</span>(city, country) {
+  console.log(`${this.name}, ${city}, ${country}`);
+}
+<span class="kw">const</span> user = { name: <span class="str">"Ali"</span> };
+
+greet.<span class="fn">call</span>(user, <span class="str">"Toshkent"</span>, <span class="str">"O'zbekiston"</span>);
+greet.<span class="fn">apply</span>(user, [<span class="str">"Toshkent"</span>, <span class="str">"O'zbekiston"</span>]);
+<span class="kw">const</span> bound = greet.<span class="fn">bind</span>(user);
+<span class="fn">bound</span>(<span class="str">"Toshkent"</span>, <span class="str">"O'zbekiston"</span>);</code></pre>
+      </div></div>
+    </div>
+
+    <!-- 25 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">25</div><div class="q-text">OOP principals (SOLID)</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>OOP — 4 ta asosiy prinsip:</p>
+        <ul><li><strong>Encapsulation</strong> — ma'lumot va metodlarni bir joyda yashirish</li><li><strong>Inheritance</strong> — bir class boshqasining xususiyatlarini meros oladi</li><li><strong>Polymorphism</strong> — bir interfeys, turli implementatsiya</li><li><strong>Abstraction</strong> — murakkablikni yashirish, sodda interfeys ko'rsatish</li></ul>
+        <pre><code><span class="kw">class</span> <span class="klass">Animal</span> {
+  constructor(name) { this.name = name; }
+  <span class="fn">speak</span>() { <span class="kw">return</span> <span class="str">"..."</span>; }
+}
+
+<span class="kw">class</span> <span class="klass">Dog</span> <span class="kw">extends</span> <span class="klass">Animal</span> {
+  <span class="fn">speak</span>() { <span class="kw">return</span> <span class="str">"Vov!"</span>; } <span class="cm">// Polymorphism</span>
+}
+
+<span class="kw">const</span> d = <span class="kw">new</span> <span class="fn">Dog</span>(<span class="str">"Rex"</span>);
+console.log(d.<span class="fn">speak</span>()); <span class="cm">// "Vov!"</span></code></pre>
+      </div></div>
+    </div>
+
+    <!-- 26 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">26</div><div class="q-text">Object destructuring</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Destructuring — ob'ekt yoki array'dan qiymatlarni chiroyli olib olish usuli.</p>
+        <pre><code><span class="kw">const</span> user = { name: <span class="str">"Ali"</span>, age: <span class="num">25</span>, city: <span class="str">"Toshkent"</span> };
+
+<span class="cm">// Eski usul</span>
+<span class="kw">const</span> name = user.name;
+
+<span class="cm">// Destructuring</span>
+<span class="kw">const</span> { name, age } = user;
+
+<span class="cm">// Rename</span>
+<span class="kw">const</span> { name: userName } = user;
+
+<span class="cm">// Default value</span>
+<span class="kw">const</span> { country = <span class="str">"UZ"</span> } = user;
+
+<span class="cm">// Nested</span>
+<span class="kw">const</span> { address: { street } } = { address: { street: <span class="str">"Navoiy"</span> } };</code></pre>
+      </div></div>
+    </div>
+
+    <!-- 32 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">32</div><div class="q-text">Promise nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Promise — kelajakda kelishi mumkin bo'lgan qiymatni ifodalovchi ob'ekt. 3 holati bor:</p>
+        <ul><li><code>pending</code> — kutilmoqda</li><li><code>fulfilled</code> — muvaffaqiyatli tugadi</li><li><code>rejected</code> — xato bilan tugadi</li></ul>
+        <pre><code><span class="kw">const</span> promise = <span class="kw">new</span> Promise((resolve, reject) => {
+  <span class="fn">setTimeout</span>(() => {
+    <span class="kw">const</span> success = <span class="kw">true</span>;
+    <span class="kw">if</span> (success) resolve(<span class="str">"Data keldi!"</span>);
+    <span class="kw">else</span> reject(<span class="kw">new</span> Error(<span class="str">"Xato!"</span>));
+  }, <span class="num">1000</span>);
+});
+
+promise
+  .then(data => console.log(data))
+  .catch(err => console.error(err))
+  .finally(() => console.log(<span class="str">"Tugadi"</span>));</code></pre>
+      </div></div>
+    </div>
+
+    <!-- 33 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">33</div><div class="q-text">Promise chaining</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Promise chaining — <code>.then()</code> larni ketma-ket ulash. Har bir <code>.then()</code> yangi Promise qaytaradi.</p>
+        <pre><code><span class="fn">fetch</span>(<span class="str">"/api/user"</span>)
+  .then(res => res.<span class="fn">json</span>())
+  .then(user => <span class="fn">fetch</span>(`/api/posts/${user.id}`))
+  .then(res => res.<span class="fn">json</span>())
+  .then(posts => console.log(posts))
+  .catch(err => console.error(err));
+
+<span class="cm">// async/await bilan soddaroq:</span>
+<span class="kw">async function</span> <span class="fn">getData</span>() {
+  <span class="kw">const</span> user = <span class="kw">await</span> (await <span class="fn">fetch</span>(<span class="str">"/api/user"</span>)).<span class="fn">json</span>();
+  <span class="kw">const</span> posts = <span class="kw">await</span> (await <span class="fn">fetch</span>(`/api/posts/${user.id}`)).<span class="fn">json</span>();
+  <span class="kw">return</span> posts;
+}</code></pre>
+      </div></div>
+    </div>
+
+    <!-- 36 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">36</div><div class="q-text">Error types (xato turlari)</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <ul><li><code>SyntaxError</code> — kod yozilishi noto'g'ri: <code>if (</code></li><li><code>ReferenceError</code> — mavjud bo'lmagan o'zgaruvchi: <code>console.log(x)</code></li><li><code>TypeError</code> — noto'g'ri tip: <code>null.name</code></li><li><code>RangeError</code> — chegaradan chiqdi: <code>new Array(-1)</code></li><li><code>URIError</code> — noto'g'ri URI</li></ul>
+        <pre><code><span class="kw">try</span> {
+  <span class="kw">const</span> data = JSON.parse(<span class="str">"noto'g'ri json"</span>); <span class="cm">// SyntaxError</span>
+} <span class="kw">catch</span> (err) {
+  console.log(err.name);    <span class="cm">// "SyntaxError"</span>
+  console.log(err.message); <span class="cm">// xato tavsifi</span>
+}</code></pre>
+      </div></div>
+    </div>
+
+    <!-- 39 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">39</div><div class="q-text">async/await function nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p><code>async/await</code> — Promise'larni sinxron ko'rinishida yozish imkonini beruvchi syntax sugar.</p>
+        <pre><code><span class="cm">// Promise bilan</span>
+<span class="kw">function</span> <span class="fn">getUser</span>() {
+  <span class="kw">return</span> <span class="fn">fetch</span>(<span class="str">"/api/user"</span>)
+    .then(res => res.<span class="fn">json</span>())
+    .catch(err => console.error(err));
+}
+
+<span class="cm">// async/await bilan — ancha toza!</span>
+<span class="kw">async function</span> <span class="fn">getUser</span>() {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">"/api/user"</span>);
+    <span class="kw">const</span> data = <span class="kw">await</span> res.<span class="fn">json</span>();
+    <span class="kw">return</span> data;
+  } <span class="kw">catch</span> (err) {
+    console.error(err);
+  }
+}</code></pre>
+        <div class="tip">💡 async function har doim Promise qaytaradi. await faqat async function ichida ishlatiladi.</div>
+      </div></div>
+    </div>
+
+    <!-- 40 -->
+    <div class="qa-card js-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">40</div><div class="q-text">HOF (Higher Order Function) nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Higher Order Function — funksiyani argument sifatida qabul qiladigan yoki funksiya qaytaradigan funksiya.</p>
+        <pre><code><span class="cm">// Funksiya qaytaradi</span>
+<span class="kw">function</span> <span class="fn">multiplier</span>(x) {
+  <span class="kw">return</span> (y) => x * y; <span class="cm">// closure!</span>
+}
+<span class="kw">const</span> double = <span class="fn">multiplier</span>(<span class="num">2</span>);
+console.log(<span class="fn">double</span>(<span class="num">5</span>)); <span class="cm">// 10</span>
+
+<span class="cm">// Mashhur HOF'lar:</span>
+[<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>].map(x => x * <span class="num">2</span>);       <span class="cm">// [2,4,6]</span>
+[<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>].filter(x => x > <span class="num">1</span>);    <span class="cm">// [2,3]</span>
+[<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>].reduce((a,b) => a+b, <span class="num">0</span>); <span class="cm">// 6</span></code></pre>
+      </div></div>
+    </div>
+
+    </div><!-- /js-cards -->
+  </div><!-- /js section -->
+
+  <!-- ==================== DOM ==================== -->
+  <div class="section" id="dom">
+    <div id="dom-cards">
+
+    <div class="qa-card dom-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">41</div><div class="q-text">HTMLCollection va NodeList farqi nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <ul><li><strong>HTMLCollection</strong> — faqat element node'lar, <strong>live</strong> (DOM o'zgarganda avtomatik yangilanadi), <code>getElementsBy*</code> qaytaradi</li><li><strong>NodeList</strong> — barcha node'lar (text, comment ham), <strong>static</strong> (querySelectorAll'dan) yoki live (<code>childNodes</code>'dan), <code>forEach</code> bor</li></ul>
+        <pre><code><span class="cm">// HTMLCollection — live</span>
+<span class="kw">const</span> divs = document.<span class="fn">getElementsByTagName</span>(<span class="str">"div"</span>);
+
+<span class="cm">// NodeList — static</span>
+<span class="kw">const</span> items = document.<span class="fn">querySelectorAll</span>(<span class="str">".item"</span>);
+items.<span class="fn">forEach</span>(el => console.log(el));
+
+<span class="cm">// HTMLCollection'ni array'ga aylantirish</span>
+<span class="kw">const</span> arr = Array.from(divs);</code></pre>
+      </div></div>
+    </div>
+
+    <div class="qa-card dom-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">42</div><div class="q-text">append va appendChild farqi nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <ul><li><code>appendChild(node)</code> — faqat bitta node, faqat Node qabul qiladi, node qaytaradi</li><li><code>append(...nodes/strings)</code> — bir nechta node VA string, undefined qaytaradi</li></ul>
+        <pre><code><span class="kw">const</span> div = document.<span class="fn">createElement</span>(<span class="str">"div"</span>);
+
+<span class="cm">// appendChild</span>
+<span class="kw">const</span> p = document.<span class="fn">createElement</span>(<span class="str">"p"</span>);
+div.<span class="fn">appendChild</span>(p); <span class="cm">// p qaytaradi</span>
+
+<span class="cm">// append — ko'proq imkoniyat</span>
+div.<span class="fn">append</span>(<span class="str">"Matn"</span>, p, <span class="str">" yana matn"</span>);</code></pre>
+      </div></div>
+    </div>
+
+    <div class="qa-card dom-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">43</div><div class="q-text">innerHTML va textContent farqi nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <ul><li><code>innerHTML</code> — HTML teglari bilan birga o'qiydi/yozadi. XSS xavfi bor!</li><li><code>textContent</code> — faqat oddiy matn, HTML teglarini ko'rsatadi (render qilmaydi). Xavfsiz.</li></ul>
+        <pre><code>el.innerHTML = <span class="str">'&lt;b&gt;Qalin&lt;/b&gt;'</span>;   <span class="cm">// render qiladi</span>
+el.textContent = <span class="str">'&lt;b&gt;Qalin&lt;/b&gt;'</span>; <span class="cm">// matn sifatida ko'rsatadi</span>
+
+<span class="cm">// XSS hujumi (innerHTML xavfi)</span>
+el.innerHTML = userInput; <span class="cm">// XAVFLI!</span>
+el.textContent = userInput; <span class="cm">// Xavfsiz ✓</span></code></pre>
+        <div class="warn">⚠️ Foydalanuvchi kiritgan ma'lumotni innerHTML ga bermang!</div>
+      </div></div>
+    </div>
+
+    <div class="qa-card dom-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">44</div><div class="q-text">closest() nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p><code>closest(selector)</code> — elementning o'zidan boshlab yuqoriga qarab ko'rib chiqadi va birinchi mos kelgan ancestor'ni qaytaradi.</p>
+        <pre><code><span class="cm">// HTML: &lt;div class="card"&gt;&lt;button&gt;Click&lt;/button&gt;&lt;/div&gt;</span>
+button.<span class="fn">addEventListener</span>(<span class="str">"click"</span>, <span class="kw">function</span>(e) {
+  <span class="kw">const</span> card = e.target.<span class="fn">closest</span>(<span class="str">".card"</span>);
+  console.log(card); <span class="cm">// div.card elementini topdi</span>
+});</code></pre>
+        <div class="tip">💡 Event delegation bilan juda qulay ishlatiladi.</div>
+      </div></div>
+    </div>
+
+    <div class="qa-card dom-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">46</div><div class="q-text">Event bubbling va capturing farqi nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p><strong>Capturing (top-down)</strong>: Event window → document → target elementgacha "pastga" tushadi.</p>
+        <p><strong>Bubbling (bottom-up)</strong>: Target elementdan yuqoriga "ko'tariladi". Default xatti-harakat.</p>
+        <pre><code>el.<span class="fn">addEventListener</span>(<span class="str">"click"</span>, fn, <span class="kw">false</span>); <span class="cm">// Bubbling (default)</span>
+el.<span class="fn">addEventListener</span>(<span class="str">"click"</span>, fn, <span class="kw">true</span>);  <span class="cm">// Capturing</span></code></pre>
+      </div></div>
+    </div>
+
+    <div class="qa-card dom-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">47</div><div class="q-text">Event delegation nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Event delegation — har bir elementga emas, parent elementga event listener qo'yish. Bubbling orqali ishlaydi. Dinamik elementlar uchun ideal.</p>
+        <pre><code><span class="cm">// Yomon usul — har bir li ga listener</span>
+document.<span class="fn">querySelectorAll</span>(<span class="str">"li"</span>).forEach(li => {
+  li.<span class="fn">addEventListener</span>(<span class="str">"click"</span>, fn);
+});
+
+<span class="cm">// Yaxshi usul — delegation</span>
+document.<span class="fn">querySelector</span>(<span class="str">"ul"</span>).<span class="fn">addEventListener</span>(<span class="str">"click"</span>, e => {
+  <span class="kw">if</span> (e.target.tagName === <span class="str">"LI"</span>) {
+    console.log(<span class="str">"Li bosildi:"</span>, e.target.textContent);
+  }
+});</code></pre>
+      </div></div>
+    </div>
+
+    <div class="qa-card dom-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">48</div><div class="q-text">preventDefault va stopPropagation farqi</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <ul><li><code>preventDefault()</code> — brauzerning default harakatini to'xtatadi (form submit, link o'tishi)</li><li><code>stopPropagation()</code> — event'ning yuqoriga ko'tarilishini (bubbling) to'xtatadi</li></ul>
+        <pre><code>form.<span class="fn">addEventListener</span>(<span class="str">"submit"</span>, e => {
+  e.<span class="fn">preventDefault</span>(); <span class="cm">// sahifa yangilanmaydi</span>
+  <span class="cm">// o'z logikamiz...</span>
+});
+
+inner.<span class="fn">addEventListener</span>(<span class="str">"click"</span>, e => {
+  e.<span class="fn">stopPropagation</span>(); <span class="cm">// outer click ishlamaydi</span>
+});</code></pre>
+      </div></div>
+    </div>
+
+    <div class="qa-card dom-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">50</div><div class="q-text">localStorage vs sessionStorage farqi nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <ul><li><strong>localStorage</strong> — brauzer yopilsa ham saqlanib qoladi. Domain bo'yicha umumiy.</li><li><strong>sessionStorage</strong> — faqat shu tab ochiq turganda. Tab yopilsa o'chadi.</li></ul>
+        <pre><code><span class="cm">// localStorage</span>
+localStorage.<span class="fn">setItem</span>(<span class="str">"token"</span>, <span class="str">"abc123"</span>);
+localStorage.<span class="fn">getItem</span>(<span class="str">"token"</span>); <span class="cm">// "abc123"</span>
+
+<span class="cm">// sessionStorage</span>
+sessionStorage.<span class="fn">setItem</span>(<span class="str">"temp"</span>, <span class="str">"data"</span>);
+
+<span class="cm">// Ob'ekt saqlash</span>
+localStorage.<span class="fn">setItem</span>(<span class="str">"user"</span>, JSON.<span class="fn">stringify</span>({ name: <span class="str">"Ali"</span> }));
+<span class="kw">const</span> user = JSON.<span class="fn">parse</span>(localStorage.<span class="fn">getItem</span>(<span class="str">"user"</span>));</code></pre>
+      </div></div>
+    </div>
+
+    </div><!-- /dom-cards -->
+  </div>
+
+  <!-- ==================== REACT ==================== -->
+  <div class="section" id="react">
+    <div id="react-cards">
+
+    <div class="qa-card react-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">R1</div><div class="q-text">JSX nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>JSX — JavaScript ichida HTML yozish imkonini beruvchi syntax extension. Build vaqtida <code>React.createElement()</code> ga aylantiriladi.</p>
+        <pre><code><span class="cm">// JSX</span>
+<span class="kw">const</span> el = &lt;h1 className=<span class="str">"title"</span>&gt;Salom!&lt;/h1&gt;;
+
+<span class="cm">// Compildan keyin:</span>
+<span class="kw">const</span> el = React.<span class="fn">createElement</span>(
+  <span class="str">"h1"</span>,
+  { className: <span class="str">"title"</span> },
+  <span class="str">"Salom!"</span>
+);</code></pre>
+        <div class="tip">💡 JSX da: class → className, for → htmlFor, style={{ }} ob'ekt</div>
+      </div></div>
+    </div>
+
+    <div class="qa-card react-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">R2</div><div class="q-text">State nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>State — komponentning o'zgarishi mumkin bo'lgan ichki ma'lumoti. State o'zgarganda komponent qayta render bo'ladi.</p>
+        <pre><code><span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">"react"</span>;
+
+<span class="kw">function</span> <span class="fn">Counter</span>() {
+  <span class="kw">const</span> [count, setCount] = <span class="fn">useState</span>(<span class="num">0</span>);
+
+  <span class="kw">return</span> (
+    &lt;div&gt;
+      &lt;p&gt;{count}&lt;/p&gt;
+      &lt;button onClick={() =&gt; <span class="fn">setCount</span>(count + <span class="num">1</span>)}&gt;
+        +1
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        <div class="warn">⚠️ State'ni to'g'ridan-to'g'ri o'zgartirmang: <code>count = 5</code> emas, <code>setCount(5)</code> ishlating!</div>
+      </div></div>
+    </div>
+
+    <div class="qa-card react-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">R3</div><div class="q-text">Props drilling nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Props drilling — ma'lumotni ko'p qatlamli komponentlar orqali pastga uzatish. Oraliq komponentlar o'sha props'ni ishlatmasa ham uzatishi kerak — bu muammo.</p>
+        <pre><code><span class="cm">// Muammo: B va C ishlatmaydi, faqat uzatadi</span>
+<span class="fn">App</span>(user) → <span class="fn">A</span>(user) → <span class="fn">B</span>(user) → <span class="fn">C</span>(user) → <span class="fn">D</span>(user) ✓
+
+<span class="cm">// Yechim 1: Context API</span>
+<span class="cm">// Yechim 2: Redux / Zustand</span>
+<span class="cm">// Yechim 3: Komponent kompozitsiyasi</span></code></pre>
+      </div></div>
+    </div>
+
+    <div class="qa-card react-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">R4</div><div class="q-text">useEffect nima yoki 3 xil holati haqida</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>useEffect — komponent render bo'lgandan keyin side effect bajarish uchun. API chaqirish, subscription, DOM o'zgartirish.</p>
+        <pre><code><span class="cm">// 1. Har render da</span>
+useEffect(() => { console.log(<span class="str">"har render"</span>); });
+
+<span class="cm">// 2. Faqat bir marta (mount)</span>
+useEffect(() => { console.log(<span class="str">"mount"</span>); }, []);
+
+<span class="cm">// 3. Dependency o'zgarganda</span>
+useEffect(() => {
+  console.log(<span class="str">"userId o'zgardi"</span>);
+  <span class="fn">fetchUser</span>(userId);
+}, [userId]);
+
+<span class="cm">// 4. Cleanup (unmount)</span>
+useEffect(() => {
+  <span class="kw">const</span> id = setInterval(fn, <span class="num">1000</span>);
+  <span class="kw">return</span> () => clearInterval(id); <span class="cm">// cleanup</span>
+}, []);</code></pre>
+      </div></div>
+    </div>
+
+    <div class="qa-card react-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">R5</div><div class="q-text">Unique key nima va nima uchun kerak?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>React list render qilganda har bir elementni aniqlash uchun <code>key</code> ishlatadi. Key bo'lmasa, React qaysi element o'zgarganini bilmaydi — noto'g'ri re-render qiladi.</p>
+        <pre><code><span class="cm">// Noto'g'ri ✗</span>
+users.map((u, index) => &lt;li key={index}&gt;{u.name}&lt;/li&gt;);
+
+<span class="cm">// To'g'ri ✓ — noyob va barqaror ID</span>
+users.map(u => &lt;li key={u.id}&gt;{u.name}&lt;/li&gt;);</code></pre>
+        <div class="warn">⚠️ index'ni key sifatida ishlatmang — list qayta tartiblanganida muammo chiqadi!</div>
+      </div></div>
+    </div>
+
+    <div class="qa-card react-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">R6</div><div class="q-text">Reconciliation nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Reconciliation — React'ning Virtual DOM'dagi eski va yangi holatni solishtirib, faqat o'zgargan qismlarni haqiqiy DOM'ga qo'llash jarayoni.</p>
+        <ul><li>Virtual DOM yangi render tree yaratadi</li><li>Eski tree bilan "diffing" qiladi</li><li>Faqat farqli joylarni DOM'ga qo'llaydi (patch)</li></ul>
+        <div class="tip">💡 Bu React'ni tez qiladigan asosiy mexanizm. Har safar butun DOM yangilanmaydi.</div>
+      </div></div>
+    </div>
+
+    <div class="qa-card react-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">R8</div><div class="q-text">memo nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p><code>React.memo</code> — komponentni memoize qiladi. Props o'zgarmasa, qayta render qilmaydi.</p>
+        <pre><code><span class="kw">import</span> { memo } <span class="kw">from</span> <span class="str">"react"</span>;
+
+<span class="kw">const</span> <span class="klass">UserCard</span> = memo(({ name, age }) => {
+  console.log(<span class="str">"render"</span>);
+  <span class="kw">return</span> &lt;div&gt;{name} - {age}&lt;/div&gt;;
+});
+
+<span class="cm">// Parent qayta render bo'lsa ham,
+// name va age o'zgarmasa UserCard render bo'lmaydi</span></code></pre>
+        <div class="tip">💡 Har joyga memo qo'ymang — faqat sekin render qilayotgan komponentlarga.</div>
+      </div></div>
+    </div>
+
+    <div class="qa-card react-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">R9</div><div class="q-text">useCallback nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p><code>useCallback</code> — funksiyani memoize qiladi. Dependencies o'zgarmasa, bir xil funksiya reference qaytaradi.</p>
+        <pre><code><span class="kw">import</span> { useCallback } <span class="kw">from</span> <span class="str">"react"</span>;
+
+<span class="kw">function</span> <span class="fn">Parent</span>() {
+  <span class="kw">const</span> [count, setCount] = useState(<span class="num">0</span>);
+
+  <span class="cm">// count o'zgarmasa, handleClick qayta yaratilmaydi</span>
+  <span class="kw">const</span> handleClick = useCallback(() => {
+    console.log(<span class="str">"bosildi"</span>);
+  }, []); <span class="cm">// dependency'lar</span>
+
+  <span class="kw">return</span> &lt;Child onClick={handleClick} /&gt;;
+}</code></pre>
+      </div></div>
+    </div>
+
+    <div class="qa-card react-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">R11</div><div class="q-text">useMemo nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p><code>useMemo</code> — hisoblash natijasini memoize qiladi. Dependencies o'zgarmasa, qayta hisoblamaydi.</p>
+        <pre><code><span class="kw">import</span> { useMemo } <span class="kw">from</span> <span class="str">"react"</span>;
+
+<span class="kw">function</span> <span class="fn">ExpensiveList</span>({ items, filter }) {
+  <span class="kw">const</span> filteredItems = useMemo(() => {
+    <span class="cm">// Bu og'ir hisoblash faqat items yoki filter</span>
+    <span class="cm">// o'zgarganda qayta bajariladi</span>
+    <span class="kw">return</span> items.filter(i => i.includes(filter));
+  }, [items, filter]);
+
+  <span class="kw">return</span> filteredItems.map(i => &lt;li&gt;{i}&lt;/li&gt;);
+}</code></pre>
+      </div></div>
+    </div>
+
+    <div class="qa-card react-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">R12</div><div class="q-text">useContext va createContext nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Context — props drilling'siz global ma'lumot uzatish usuli. Theme, foydalanuvchi, til uchun ideal.</p>
+        <pre><code><span class="cm">// 1. Context yaratish</span>
+<span class="kw">const</span> <span class="klass">UserContext</span> = React.<span class="fn">createContext</span>(<span class="kw">null</span>);
+
+<span class="cm">// 2. Provider bilan o'rash</span>
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">const</span> [user] = useState({ name: <span class="str">"Ali"</span> });
+  <span class="kw">return</span> (
+    &lt;UserContext.Provider value={user}&gt;
+      &lt;Page /&gt;
+    &lt;/UserContext.Provider&gt;
+  );
+}
+
+<span class="cm">// 3. Istalgan joyda ishlatish</span>
+<span class="kw">function</span> <span class="fn">Profile</span>() {
+  <span class="kw">const</span> user = useContext(<span class="klass">UserContext</span>);
+  <span class="kw">return</span> &lt;h1&gt;{user.name}&lt;/h1&gt;;
+}</code></pre>
+      </div></div>
+    </div>
+
+    <div class="qa-card react-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">R19</div><div class="q-text">SPA nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>SPA (Single Page Application) — bitta HTML sahifa yuklanadi, keyingi "sahifalar" JavaScript orqali dinamik ko'rsatiladi. To'liq sahifa yangilanmaydi.</p>
+        <ul><li><strong>Afzalliklari</strong>: tezroq, desktop app kabi his, yaxshi UX</li><li><strong>Kamchiliklari</strong>: dastlabki yuklash sekin, SEO muammo (SSR bilan hal), JS zarur</li></ul>
+        <div class="tip">💡 React, Vue, Angular — hammasi SPA framework'lari. Next.js SSR qo'shadi.</div>
+      </div></div>
+    </div>
+
+    <div class="qa-card react-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">R20</div><div class="q-text">Class component va Function component farqi</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <ul><li><strong>Class</strong>: lifecycle methods (<code>componentDidMount</code> va h.k.), <code>this</code> kerak, ko'proq boilerplate</li><li><strong>Function</strong>: Hooks bilan (useState, useEffect), sodda sintaksis, zamonaviy yondashuv</li></ul>
+        <pre><code><span class="cm">// Class component (eski)</span>
+<span class="kw">class</span> <span class="klass">Counter</span> <span class="kw">extends</span> React.Component {
+  state = { count: <span class="num">0</span> };
+  render() {
+    <span class="kw">return</span> &lt;button onClick={() =&gt; this.setState({count: this.state.count+1})}&gt;
+      {this.state.count}
+    &lt;/button&gt;;
+  }
+}
+
+<span class="cm">// Function component (zamonaviy) ✓</span>
+<span class="kw">function</span> <span class="fn">Counter</span>() {
+  <span class="kw">const</span> [count, setCount] = useState(<span class="num">0</span>);
+  <span class="kw">return</span> &lt;button onClick={() =&gt; setCount(c => c+1)}&gt;{count}&lt;/button&gt;;
+}</code></pre>
+      </div></div>
+    </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== TYPESCRIPT ==================== -->
+  <div class="section" id="ts">
+    <div id="ts-cards">
+
+    <div class="qa-card ts-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">T1</div><div class="q-text">TypeScript'ning unknown tipi any tipidan nimas bilan farq qiladi?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p><strong>any</strong> — type checking'ni to'liq o'chiradi. Istalgan metodini chaqirsa ham xato bermaydi. Xavfli.</p>
+        <p><strong>unknown</strong> — "noma'lum tip" deydi, lekin ishlatishdan oldin type check qilishni talab qiladi. Xavfsiz.</p>
+        <pre><code><span class="kw">let</span> a: <span class="klass">any</span> = <span class="str">"salom"</span>;
+a.toUpperCase(); <span class="cm">// ishlaydi</span>
+a.nonExistent(); <span class="cm">// xato yo'q! 😱</span>
+
+<span class="kw">let</span> b: <span class="klass">unknown</span> = <span class="str">"salom"</span>;
+b.toUpperCase(); <span class="cm">// TS xatosi! ✓</span>
+
+<span class="kw">if</span> (<span class="kw">typeof</span> b === <span class="str">"string"</span>) {
+  b.toUpperCase(); <span class="cm">// endi ishlaydi ✓</span>
+}</code></pre>
+        <div class="tip">💡 any o'rniga unknown ishlating — bu TypeScript'ning maqsadi: xavfsizlik.</div>
+      </div></div>
+    </div>
+
+    <div class="qa-card ts-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">T2</div><div class="q-text">Union va Intersection tiplar farqi</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p><strong>Union (|)</strong> — "yoki" — A yoki B tipida bo'lishi mumkin.</p>
+        <p><strong>Intersection (&)</strong> — "va" — A ham B ham bo'lishi kerak.</p>
+        <pre><code><span class="cm">// Union — A yoki B</span>
+<span class="kw">type</span> <span class="klass">ID</span> = string | number;
+<span class="kw">let</span> id: <span class="klass">ID</span> = <span class="str">"abc"</span>;
+id = <span class="num">123</span>; <span class="cm">// ham ishlaydi</span>
+
+<span class="cm">// Intersection — A va B</span>
+<span class="kw">type</span> <span class="klass">Admin</span> = { admin: <span class="kw">true</span> } & { name: string };
+<span class="kw">const</span> a: <span class="klass">Admin</span> = { admin: <span class="kw">true</span>, name: <span class="str">"Ali"</span> };</code></pre>
+      </div></div>
+    </div>
+
+    <div class="qa-card ts-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">T3</div><div class="q-text">Interface va Type farqi. Misol bilan.</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <ul><li><code>interface</code> — faqat ob'ekt shakli, kengaytiriladi (<code>extends</code>), Declaration merging</li><li><code>type</code> — istalgan tip (primitive, union, tuple), kengaytirish uchun <code>&</code></li></ul>
+        <pre><code><span class="cm">// Interface</span>
+<span class="kw">interface</span> <span class="klass">User</span> { name: string; age: number; }
+<span class="kw">interface</span> <span class="klass">User</span> { email: string; } <span class="cm">// Merge bo'ladi!</span>
+
+<span class="cm">// Type</span>
+<span class="kw">type</span> <span class="klass">Status</span> = <span class="str">"active"</span> | <span class="str">"inactive"</span>; <span class="cm">// Union type</span>
+<span class="kw">type</span> <span class="klass">Point</span> = [number, number]; <span class="cm">// Tuple type</span>
+<span class="kw">type</span> <span class="klass">AdminUser</span> = <span class="klass">User</span> & { role: string };</code></pre>
+        <div class="tip">💡 Ko'p hollarda ikkalasi ham ishlaydi. Ob'ekt uchun interface, boshqa tiplar uchun type tavsiya.</div>
+      </div></div>
+    </div>
+
+    <div class="qa-card ts-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">T5</div><div class="q-text">void tipining yazılışı nima?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p><code>void</code> — funksiya hech narsa qaytarmasligini bildiradi. <code>undefined</code> ga o'xshaydi lekin faqat return type uchun.</p>
+        <pre><code><span class="cm">// void return type</span>
+<span class="kw">function</span> <span class="fn">log</span>(msg: string): <span class="klass">void</span> {
+  console.log(msg);
+  <span class="cm">// return kerak emas</span>
+}
+
+<span class="cm">// void vs undefined</span>
+<span class="kw">function</span> <span class="fn">a</span>(): <span class="klass">void</span> { <span class="kw">return</span>; } <span class="cm">// ok</span>
+<span class="kw">function</span> <span class="fn">b</span>(): <span class="klass">undefined</span> { <span class="kw">return</span> <span class="kw">undefined</span>; } <span class="cm">// explicit</span>
+
+<span class="cm">// Event handler tipida ko'p uchraydi:</span>
+onClick: () => <span class="klass">void</span></code></pre>
+      </div></div>
+    </div>
+
+    <div class="qa-card ts-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">T6</div><div class="q-text">Optional parameter nima va qanday yoziladi?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Optional parameter — berilishi shart bo'lmagan parameter. <code>?</code> bilan belgilanadi.</p>
+        <pre><code><span class="cm">// Optional parameter</span>
+<span class="kw">function</span> <span class="fn">greet</span>(name: string, age?: number): string {
+  <span class="kw">if</span> (age) <span class="kw">return</span> `${name}, ${age} yosh`;
+  <span class="kw">return</span> `Salom, ${name}`;
+}
+
+<span class="fn">greet</span>(<span class="str">"Ali"</span>);        <span class="cm">// ishlaydi ✓</span>
+<span class="fn">greet</span>(<span class="str">"Ali"</span>, <span class="num">25</span>);   <span class="cm">// ishlaydi ✓</span>
+
+<span class="cm">// Interface da ham</span>
+<span class="kw">interface</span> <span class="klass">User</span> {
+  name: string;
+  email?: string; <span class="cm">// optional</span>
+}</code></pre>
+      </div></div>
+    </div>
+
+    <div class="qa-card ts-card" onclick="toggle(this)">
+      <div class="qa-question"><div class="q-num">T7</div><div class="q-text">Enum nima va uni qanday ishlatamiz?</div><div class="q-arrow">▾</div></div>
+      <div class="qa-answer"><div class="answer-inner">
+        <p>Enum — bog'liq konstantalar to'plami. Kod o'qilishini osonlashtiradi.</p>
+        <pre><code><span class="cm">// Numeric enum (default 0dan boshlanadi)</span>
+<span class="kw">enum</span> <span class="klass">Direction</span> {
+  Up,    <span class="cm">// 0</span>
+  Down,  <span class="cm">// 1</span>
+  Left,  <span class="cm">// 2</span>
+  Right  <span class="cm">// 3</span>
+}
+
+<span class="cm">// String enum</span>
+<span class="kw">enum</span> <span class="klass">Status</span> {
+  Active = <span class="str">"ACTIVE"</span>,
+  Inactive = <span class="str">"INACTIVE"</span>,
+  Pending = <span class="str">"PENDING"</span>
+}
+
+<span class="kw">function</span> <span class="fn">move</span>(dir: <span class="klass">Direction</span>) { ... }
+<span class="fn">move</span>(Direction.Up); <span class="cm">// aniq va o'qiladi</span></code></pre>
+      </div></div>
+    </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggle(card) {
+  card.classList.toggle('open');
+}
+
+function showTab(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(tab).classList.add('active');
+  document.querySelector(`.tab.${tab}`).classList.add('active');
+}
+
+document.getElementById('searchInput').addEventListener('input', function() {
+  const q = this.value.toLowerCase();
+  const allCards = document.querySelectorAll('.qa-card');
+
+  if (!q) {
+    allCards.forEach(c => c.classList.remove('hidden'));
+    return;
+  }
+
+  ['js','dom','react','ts'].forEach(tab => {
+    const section = document.getElementById(tab);
+    const cards = section.querySelectorAll('.qa-card');
+    let hasVisible = false;
+    cards.forEach(card => {
+      const text = card.querySelector('.q-text').textContent.toLowerCase();
+      const answer = card.querySelector('.answer-inner').textContent.toLowerCase();
+      if (text.includes(q) || answer.includes(q)) {
+        card.classList.remove('hidden');
+        hasVisible = true;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  });
+
+  // Show all sections when searching
+  document.querySelectorAll('.section').forEach(s => s.classList.add('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+});
+</script>
+</body>
+</html>
